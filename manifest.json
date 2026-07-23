@@ -1,0 +1,20 @@
+{
+    "name": "GymBro",
+    "short_name": "GymBro",
+    "description": "Seu diário de treino pessoal. Funciona 100% offline.",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "background_color": "#0a0a0a",
+    "theme_color": "#121212",
+    "orientation": "portrait-primary",
+    "scope": "./",
+    "lang": "pt-BR",
+    "icons": [
+        {
+            "src": "assets/icons/icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any"
+        }
+    ]
+}

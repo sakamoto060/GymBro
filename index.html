@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#121212">
+    <meta name="description" content="GymBro - Seu diário de treino pessoal. Funciona 100% offline.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="GymBro">
+    <title>GymBro</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
+    <link rel="apple-touch-icon" href="assets/icons/icon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <!-- ==================== APP BAR ==================== -->
+    <header id="app-bar">
+        <button id="btn-back" class="icon-btn hidden" aria-label="Voltar">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <div id="app-bar-title">
+            <div class="logo-icon">
+                <svg width="30" height="30" viewBox="0 0 36 36" fill="none">
+                    <rect x="1" y="12" width="8" height="12" rx="2.5" fill="#FF5722"/>
+                    <rect x="27" y="12" width="8" height="12" rx="2.5" fill="#FF5722"/>
+                    <rect x="8" y="14" width="5" height="8" rx="1.5" fill="#FF5722" opacity="0.65"/>
+                    <rect x="23" y="14" width="5" height="8" rx="1.5" fill="#FF5722" opacity="0.65"/>
+                    <rect x="13" y="15.5" width="10" height="5" rx="2" fill="#FF5722"/>
+                </svg>
+            </div>
+            <h1>GymBro</h1>
+        </div>
+        <button id="btn-share" class="icon-btn" aria-label="Compartilhar treino">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+        </button>
+    </header>
+
+    <main id="app-content">
+
+        <!-- ==================== VIEW: HOME ==================== -->
+        <section id="view-home" class="view active">
+            <div class="view-header">
+                <p class="subtitle-glow">Seu parceiro de treino</p>
+            </div>
+            <div class="section-header">
+                <h2>Meus Treinos</h2>
+                <button id="btn-add-workout" class="btn-add" aria-label="Adicionar treino">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                </button>
+            </div>
+            <div id="workouts-list" class="cards-list"></div>
+            <div id="empty-home" class="empty-state hidden">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--cor-destaque)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"></path><path d="M12 20V4"></path><path d="M6 20v-6"></path></svg>
+                <p>Nenhum treino ainda</p>
+                <span>Toque em <strong>+</strong> para criar seu primeiro treino</span>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW: WORKOUT DETAIL ==================== -->
+        <section id="view-workout" class="view">
+            <div class="view-header">
+                <h2 id="workout-title"></h2>
+                <p id="workout-group" class="subtitle-glow"></p>
+            </div>
+            <div class="section-header">
+                <h3>Exercícios</h3>
+                <button id="btn-add-exercise" class="btn-add" aria-label="Adicionar exercício">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                </button>
+            </div>
+            <div id="exercises-list" class="cards-list"></div>
+            <div id="empty-workout" class="empty-state hidden">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--cor-destaque)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                <p>Nenhum exercício</p>
+                <span>Adicione exercícios para este treino</span>
+            </div>
+            <button id="btn-start-training" class="btn-primary hidden">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                Iniciar Treino
+            </button>
+        </section>
+
+        <!-- ==================== VIEW: EXERCISE FORM ==================== -->
+        <section id="view-exercise-form" class="view">
+            <div class="view-header">
+                <h2 id="exercise-form-title">Novo Exercício</h2>
+            </div>
+            <form id="exercise-form" class="form">
+                <input type="hidden" id="exercise-id">
+                <div class="form-group">
+                    <label for="exercise-name">Nome do Exercício</label>
+                    <input type="text" id="exercise-name" placeholder="Ex: Supino Reto" required>
+                </div>
+                <div class="form-group">
+                    <label for="exercise-category">Categoria / Grupo Muscular</label>
+                    <select id="exercise-category" required>
+                        <option value="">Selecione...</option>
+                        <option value="Peito">Peito</option>
+                        <option value="Costas">Costas</option>
+                        <option value="Ombros">Ombros</option>
+                        <option value="Bíceps">Bíceps</option>
+                        <option value="Tríceps">Tríceps</option>
+                        <option value="Pernas">Pernas</option>
+                        <option value="Glúteos">Glúteos</option>
+                        <option value="Abdômen">Abdômen</option>
+                        <option value="Antebraço">Antebraço</option>
+                        <option value="Panturrilha">Panturrilha</option>
+                        <option value="Cardio">Cardio</option>
+                        <option value="Outro">Outro</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="exercise-weight">Peso (kg)</label>
+                        <input type="number" id="exercise-weight" placeholder="0" min="0" step="0.5" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="exercise-series">Séries</label>
+                        <input type="number" id="exercise-series" placeholder="4" min="1" max="20" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="exercise-reps">Reps</label>
+                        <input type="number" id="exercise-reps" placeholder="12" min="1" max="100" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="exercise-rest">Descanso (segundos)</label>
+                    <input type="number" id="exercise-rest" placeholder="60" min="10" max="600" value="60">
+                </div>
+                <div class="form-group">
+                    <label>Imagem do Exercício</label>
+                    <div class="image-upload-area" id="image-upload-area">
+                        <input type="file" id="exercise-image-input" accept="image/*" class="hidden">
+                        <div id="image-preview-container" class="hidden">
+                            <img id="image-preview" alt="Preview">
+                            <button type="button" id="btn-remove-image" class="btn-remove-img" aria-label="Remover imagem">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                            </button>
+                        </div>
+                        <div id="image-placeholder">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--cor-secundaria)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                            <span>Toque para adicionar imagem</span>
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-top: 8px;">
+                        <label for="exercise-image-url">Ou cole a URL da imagem</label>
+                        <input type="url" id="exercise-image-url" placeholder="https://exemplo.com/imagem.jpg">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" id="btn-cancel-exercise" class="btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn-primary">Salvar</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- ==================== VIEW: TRAINING MODE ==================== -->
+        <section id="view-training" class="view">
+            <div class="view-header training-header">
+                <h2 id="training-title"></h2>
+                <p id="training-subtitle" class="subtitle-glow"></p>
+            </div>
+            <div id="rest-timer-container" class="timer-container">
+                <div class="timer-display">
+                    <span id="timer-value">00:00</span>
+                    <span id="timer-label" class="timer-label">Descanso</span>
+                </div>
+                <div class="timer-presets">
+                    <button class="timer-preset" data-time="30">30s</button>
+                    <button class="timer-preset active" data-time="60">60s</button>
+                    <button class="timer-preset" data-time="90">90s</button>
+                    <button class="timer-preset" data-time="120">2min</button>
+                    <input type="number" id="timer-custom" class="timer-preset timer-custom-input" placeholder="..." min="10" max="600" title="Tempo customizado (segundos)">
+                </div>
+                <div class="timer-controls">
+                    <button id="btn-timer-start" class="btn-timer btn-timer-start">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                    </button>
+                    <button id="btn-timer-pause" class="btn-timer btn-timer-pause hidden">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                    </button>
+                    <button id="btn-timer-reset" class="btn-timer btn-timer-reset">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                    </button>
+                </div>
+            </div>
+            <div id="training-exercises" class="training-exercises"></div>
+            <button id="btn-finish-training" class="btn-primary btn-finish">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Finalizar Treino
+            </button>
+        </section>
+    </main>
+
+    <!-- ==================== BOTTOM NAVIGATION ==================== -->
+    <nav id="bottom-nav">
+        <button class="nav-item active" data-view="home">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            <span>Início</span>
+        </button>
+        <button class="nav-item" data-action="add-workout-nav">
+            <div class="nav-add-btn">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </div>
+            <span>Novo</span>
+        </button>
+        <button class="nav-item" data-action="import-nav">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>Importar</span>
+        </button>
+    </nav>
+
+    <!-- ==================== MODAL: NEW WORKOUT ==================== -->
+    <div id="modal-new-workout" class="modal-overlay hidden">
+        <div class="modal modal-neon">
+            <div class="modal-header-neon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--cor-destaque)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"></path><path d="M12 20V4"></path><path d="M6 20v-6"></path></svg>
+                <h3>Novo Treino</h3>
+            </div>
+            <form id="form-new-workout" class="form">
+                <div class="form-group">
+                    <label for="new-workout-title">Nome do Treino</label>
+                    <input type="text" id="new-workout-title" placeholder="Ex: Treino A" required>
+                </div>
+                <div class="form-group">
+                    <label for="new-workout-group">Grupo Muscular</label>
+                    <input type="text" id="new-workout-group" placeholder="Ex: Peito & Tríceps" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="btn-cancel-new-workout" class="btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn-primary">Criar Treino</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: CONFIRM DELETE ==================== -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal">
+            <h3 id="modal-title">Confirmar</h3>
+            <p id="modal-message">Tem certeza que deseja excluir?</p>
+            <div class="modal-actions">
+                <button id="btn-modal-cancel" class="btn-secondary">Cancelar</button>
+                <button id="btn-modal-confirm" class="btn-danger">Excluir</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: EXPORT .gymbro ==================== -->
+    <div id="modal-export" class="modal-overlay hidden">
+        <div class="modal modal-neon">
+            <div class="modal-header-neon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--cor-destaque)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                <h3>Exportar Treino</h3>
+            </div>
+            <p class="export-desc">Selecione um treino para baixar o arquivo .gymbro com todos os dados e imagens.</p>
+            <div class="form-group">
+                <select id="export-workout-select">
+                    <option value="">Selecione um treino...</option>
+                </select>
+            </div>
+            <div class="export-info" id="export-info" style="display:none;">
+                <div class="export-info-row">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--cor-destaque)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    <span>O arquivo inclui imagens dos exercícios e pode ser importado em qualquer dispositivo com GymBro.</span>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button id="btn-close-export" class="btn-secondary">Fechar</button>
+                <button id="btn-share-export" class="btn-secondary" style="display:none;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                    Compartilhar
+                </button>
+                <button id="btn-download-export" class="btn-primary" disabled>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    Baixar .gymbro
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: IMPORT FILE ==================== -->
+    <div id="modal-import" class="modal-overlay hidden">
+        <div class="modal modal-neon">
+            <div class="modal-header-neon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--cor-destaque)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <h3>Importar Treino</h3>
+            </div>
+            <div class="import-dropzone" id="import-dropzone">
+                <input type="file" id="import-file-input" accept=".gymbro" class="hidden">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--cor-secundaria)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <p class="import-dropzone-text">Toque para selecionar arquivo</p>
+                <span class="import-dropzone-hint">Arraste ou selecione um arquivo .gymbro</span>
+            </div>
+            <div id="import-file-info" class="import-file-info" style="display:none;">
+                <div class="import-file-info-inner">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--cor-destaque)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                    <span id="import-file-name"></span>
+                </div>
+            </div>
+            <p class="import-hint" id="import-hint-text">Selecione um arquivo .gymbro para importar o treino com todos os dados e imagens.</p>
+            <div class="modal-actions">
+                <button id="btn-cancel-import" class="btn-secondary">Cancelar</button>
+                <button id="btn-confirm-import" class="btn-primary" disabled>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    Importar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: CONFLICT ==================== -->
+    <div id="modal-conflict" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="conflict-icon">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFab40" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            </div>
+            <h3 id="conflict-title">Treino já existe</h3>
+            <p id="conflict-message">Já existe um treino com este nome. O que deseja fazer?</p>
+            <div class="modal-actions conflict-actions">
+                <button id="btn-conflict-replace" class="btn-danger">Substituir</button>
+                <button id="btn-conflict-copy" class="btn-primary">Importar como cópia</button>
+                <button id="btn-conflict-cancel" class="btn-secondary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: IMPORT SUMMARY ==================== -->
+    <div id="modal-import-summary" class="modal-overlay hidden">
+        <div class="modal modal-neon">
+            <div class="modal-header-neon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--cor-destaque)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                <h3>Importação Concluída</h3>
+            </div>
+            <div class="summary-card">
+                <div class="summary-row">
+                    <span class="summary-label">Treino</span>
+                    <span class="summary-value" id="summary-workout-name">-</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">Exercícios</span>
+                    <span class="summary-value" id="summary-exercise-count">0</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">Imagens</span>
+                    <span class="summary-value" id="summary-image-count">0</span>
+                </div>
+                <div class="summary-status">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--cor-destaque)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span id="summary-status-text">Importado com sucesso!</span>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button id="btn-close-summary" class="btn-primary">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST ==================== -->
+    <div id="toast-container"></div>
+
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
